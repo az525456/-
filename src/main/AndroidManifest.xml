@@ -1,0 +1,20 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.isxlan0.miappxspace" android:versionCode="10003" android:versionName="1.0.3">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <application android:name=".ModuleApplication" android:label="MiApp XSpace" android:description="@string/module_description" android:icon="@drawable/ic_launcher" android:theme="@style/AppTheme" android:allowBackup="false" android:hasCode="true">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".SpaceManageMiniReceiver" android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="io.github.isxlan0.miappxspace.action.SPACE_MANAGE_MINI" />
+            </intent-filter>
+        </receiver>
+        <provider android:name="io.github.libxposed.service.XposedProvider" android:authorities="io.github.isxlan0.miappxspace.XposedService" android:exported="true" />
+    </application>
+</manifest>
